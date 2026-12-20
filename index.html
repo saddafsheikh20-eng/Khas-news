@@ -2,185 +2,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KHASS NEWS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f4f9;
-      color: #172033;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHASS NEWS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+header {
+    background: #0756a5;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 5px solid #16a34a;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 7px;
+}
+
+.layout {
+    display: flex;
+    min-height: 80vh;
+}
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: #083b70;
+    padding: 20px 12px;
+}
+
+.sidebar h3 {
+    color: #22c55e;
+    margin: 10px 12px 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 13px 12px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    background: #dc2626;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+}
+
+.breaking {
+    background: #dc2626;
+    color: white;
+    text-align: center;
+    padding: 13px;
+    font-weight: bold;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    border-top: 5px solid #0756a5;
+}
+
+.welcome h2 {
+    color: #0756a5;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    line-height: 1.8;
+}
+
+.section-title {
+    background: #0756a5;
+    color: white;
+    padding: 13px;
+    margin: 22px 0 15px;
+    border-left: 6px solid #16a34a;
+    border-radius: 5px;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    border-left: 5px solid #16a34a;
+}
+
+.card h3 {
+    color: #0756a5;
+    margin-bottom: 10px;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+.whatsapp {
+    display: block;
+    background: #16a34a;
+    color: white;
+    padding: 13px;
+    margin: 12px 0;
+    text-decoration: none;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.whatsapp:hover {
+    background: #12833c;
+}
+
+footer {
+    background: #083b70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-top: 5px solid #16a34a;
+}
+
+@media(max-width: 600px) {
+    .layout {
+        flex-direction: column;
     }
-    header {
-      background: #102b50;
-      color: white;
-      padding: 18px;
-      text-align: center;
+
+    .sidebar {
+        width: 100%;
+        padding: 10px;
     }
-    header h1 { margin: 0; font-size: 27px; }
-    header p { margin: 6px 0 0; color: #cbd9ee; }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: white;
-      padding: 13px;
+
+    .sidebar h3 {
+        margin: 8px;
     }
-    nav a {
-      color: #17365d;
-      text-decoration: none;
-      font-weight: bold;
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        margin: 3px;
+        font-size: 13px;
     }
-    main {
-      max-width: 700px;
-      margin: 20px auto;
-      padding: 12px;
+
+    .main {
+        padding: 12px;
     }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px #0000000d;
+
+    header h1 {
+        font-size: 26px;
     }
-    textarea {
-      width: 100%;
-      min-height: 85px;
-      padding: 12px;
-      border: 1px solid #ccd4df;
-      border-radius: 8px;
-      resize: vertical;
-    }
-    button {
-      background: #1765c1;
-      color: white;
-      border: 0;
-      padding: 11px 20px;
-      border-radius: 7px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-    .post {
-      border-bottom: 1px solid #eee;
-      padding: 12px 0;
-    }
-    .post h3 { color: #17365d; }
-    .post img, .post video {
-      max-width: 100%;
-      border-radius: 9px;
-      margin-top: 10px;
-    }
-    .muted { color: #778397; font-size: 13px; }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h1>KHASS NEWS</h1>
-  <p>YOUR VOICE. YOUR WORLD.</p>
+    <h1>KHASS NEWS</h1>
+    <p>Your Voice • Your News • Your World</p>
+    <p>آپ کی آواز • آپ کی خبریں • آپ کی دنیا</p>
 </header>
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#news">News</a>
-  <a href="#upload">Upload</a>
-  <a href="#about">About</a>
-</nav>
+<div class="breaking">
+    🔴 BREAKING NEWS | تازہ ترین خبریں
+</div>
 
-<main>
-  <section class="card" id="upload">
-    <h2>Create a Post</h2>
-    <textarea id="postText" placeholder="Write your news or post here..."></textarea>
-    <button onclick="addPost()">Publish Post</button>
-    <p class="muted">KHASS NEWS | English + اردو</p>
-  </section>
+<div class="layout">
 
-  <section class="card">
-    <h2>Upload Media</h2>
-    <input type="file" id="media" accept="image/*,video/*,audio/*">
-    <button onclick="uploadMedia()">Preview Media</button>
-    <div id="preview"></div>
-  </section>
+<aside class="sidebar">
+    <h3>☰ MAIN MENU</h3>
 
-  <section class="card" id="news">
-    <h2>Latest Posts</h2>
-    <div id="feed">
-      <div class="post">
-        <h3>Welcome to KHASS NEWS</h3>
-        <p>Welcome to our new media platform.</p>
-        <p dir="rtl">خوش آمدید! یہ آپ کا اپنا میڈیا پلیٹ فارم ہے۔</p>
-      </div>
-    </div>
-  </section>
+    <a href="#home">🏠 Home</a>
+    <a href="#news">📰 Latest News</a>
+    <a href="#pakistan">🇵🇰 Pakistan</a>
+    <a href="#world">🌍 World</a>
+    <a href="#photos">📷 Photos</a>
+    <a href="#videos">🎥 Videos</a>
+    <a href="#about">ℹ About Us</a>
+    <a href="#contact">☎ Contact Us</a>
+</aside>
 
-  <section class="card" id="about">
-    <h2>About KHASS NEWS</h2>
-    <p>A platform for news, photos, videos and audio.</p>
-    <p>English + Urdu</p>
-  </section>
+<main class="main">
+
+<section class="welcome" id="home">
+    <h2>Welcome to KHASS NEWS</h2>
+
+    <p>
+        Get the latest news, important updates
+        and stories from Pakistan and around the world.
+    </p>
+
+    <p dir="rtl">
+        پاکستان اور دنیا بھر کی تازہ خبریں اور اہم معلومات
+        اب ایک ہی جگہ پر۔
+    </p>
+</section>
+
+<h2 class="section-title" id="news">
+    📰 Latest News | تازہ خبریں
+</h2>
+
+<div class="card">
+    <h3>Welcome to KHASS NEWS</h3>
+    <p>
+        Our news platform is being developed.
+        Stay connected for the latest updates.
+    </p>
+</div>
+
+<div class="card" id="pakistan">
+    <h3>🇵🇰 Pakistan News</h3>
+    <p>Read the latest news and updates from Pakistan.</p>
+</div>
+
+<div class="card" id="world">
+    <h3>🌍 World News</h3>
+    <p>Stay connected with important news around the world.</p>
+</div>
+
+<div class="card" id="photos">
+    <h3>📷 Photos</h3>
+    <p>News photos will appear here.</p>
+</div>
+
+<div class="card" id="videos">
+    <h3>🎥 Videos</h3>
+    <p>News videos will appear here.</p>
+</div>
+
+<h2 class="section-title" id="about">
+    ℹ About KHASS NEWS
+</h2>
+
+<div class="card">
+    <p>
+        KHASS NEWS is a platform for sharing news,
+        information and important updates.
+    </p>
+
+    <p dir="rtl">
+        خاص نیوز خبروں، معلومات اور اہم واقعات
+        کو لوگوں تک پہنچانے کا ایک پلیٹ فارم ہے۔
+    </p>
+</div>
+
+<h2 class="section-title" id="contact">
+    ☎ Contact Us | رابطہ کریں
+</h2>
+
+<div class="card">
+    <h3>Contact KHASS NEWS on WhatsApp</h3>
+
+    <p>WhatsApp Number 1:</p>
+    <a class="whatsapp"
+       href="https://wa.me/923471182561"
+       target="_blank">
+       WhatsApp: 03471182561
+    </a>
+
+    <p>WhatsApp Number 2:</p>
+    <a class="whatsapp"
+       href="https://wa.me/923498025424"
+       target="_blank">
+       WhatsApp: 03498025424
+    </a>
+</div>
+
 </main>
+</div>
 
-<script>
-function addPost() {
-  const input = document.getElementById("postText");
-  const text = input.value.trim();
-
-  if (!text) {
-    alert("Please write something first.");
-    return;
-  }
-
-  const post = document.createElement("div");
-  post.className = "post";
-
-  const heading = document.createElement("h3");
-  heading.textContent = "KHASS NEWS";
-
-  const content = document.createElement("p");
-  content.textContent = text;
-
-  post.append(heading, content);
-  document.getElementById("feed").prepend(post);
-  input.value = "";
-}
-
-function uploadMedia() {
-  const file = document.getElementById("media").files[0];
-  const preview = document.getElementById("preview");
-
-  if (!file) {
-    alert("Please select a file.");
-    return;
-  }
-
-  const url = URL.createObjectURL(file);
-  preview.replaceChildren();
-
-  let element;
-
-  if (file.type.startsWith("image/")) {
-    element = document.createElement("img");
-    element.style.maxWidth = "100%";
-  } else if (file.type.startsWith("video/")) {
-    element = document.createElement("video");
-    element.controls = true;
-    element.style.maxWidth = "100%";
-  } else if (file.type.startsWith("audio/")) {
-    element = document.createElement("audio");
-    element.controls = true;
-  } else {
-    alert("Unsupported file.");
-    return;
-  }
-
-  element.src = url;
-  preview.appendChild(element);
-}
-</script>
+<footer>
+    <h2>KHASS NEWS</h2>
+    <p>Your Voice • Your News • Your World</p>
+    <p>© 2026 KHASS NEWS. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
-+
