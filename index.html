@@ -4,351 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KHASS NEWS - Official News Media</title>
-
+<title>KHASS NEWS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{
-padding:30px 15px;text-align:center;
-background:linear-gradient(120deg,#102e55dd,#101827dd),
-url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200');
-background-size:cover;background-position:center;
-border-bottom:4px solid #ffc928
-}
-header h1{font-size:38px;margin:5px}
-header h1 span{color:#ffc928}
-header p{letter-spacing:2px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
-background:#203653;padding:13px;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;padding:9px;font-weight:bold}
-nav a:hover{background:#df3049;border-radius:6px}
-.ticker{background:#e32840;padding:12px;font-weight:bold}
-.container{max-width:1150px;margin:auto;padding:15px}
-h2{border-left:5px solid #ffc928;padding:10px;background:#203653}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:#203653;border-radius:12px;overflow:hidden}
-.card img,.card video{width:100%;max-height:280px;object-fit:cover}
-.content{padding:15px}
-.meta{font-size:13px;color:#c9d5e5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-button{border:0;padding:11px;border-radius:7px;color:white;background:#2673d9;cursor:pointer}
-button:disabled{opacity:.5}
-.green{background:#149d68}
-.red{background:#e22f48}
-.purple{background:#8244ce}
-.orange{background:#ed8a24}
-input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:0;border-radius:7px}
-textarea{height:100px}
-form,.panel{background:#203653;padding:18px;border-radius:12px}
-#publisher{display:none}
-footer{text-align:center;background:#071326;padding:30px;margin-top:30px}
-footer a{color:#ffc928}
-.small{font-size:12px;color:#b8c7da}
+body{margin:0;background:#f1f3f6;color:#172033;font-family:Arial}
+header{background:#101e36;color:white;padding:18px;text-align:center}
+header h1{margin:0;color:#ffd23f}
+nav{background:#192b49;padding:12px;text-align:center;color:white}
+nav a{color:white;margin:8px;text-decoration:none}
+main{max-width:760px;margin:18px auto;padding:10px}
+.panel,.post{background:white;padding:16px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 9px #0001}
+input,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#142b4e;color:white;font-weight:bold;cursor:pointer}
+.post img,.post video{width:100%;max-height:450px;object-fit:contain;border-radius:8px}
+.meta{display:flex;justify-content:space-between;color:#526078;margin-top:12px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>KHASS <span>NEWS</span></h1>
-<h3>Your Voice • Your News</h3>
-<p>NEWS | VIDEOS | IMAGES | UPDATES</p>
+<h1>KHASS NEWS</h1>
+<p>Latest News • Public Posts • Kashmir</p>
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#latest">Latest News</a>
-<a href="#today">Today's Posts</a>
-<a href="#videos">Videos</a>
-<a href="#images">Images</a>
-<a href="#owner">Owner</a>
+<a href="#posts">Home</a>
+<a href="#admin">Admin</a>
 <a href="#contact">Contact</a>
 </nav>
 
-<div class="ticker">
-🔴 BREAKING NEWS | KHASS NEWS - YOUR TRUSTED NEWS PLATFORM
-</div>
+<main>
+<section class="panel" id="admin">
+<h2>Owner / Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Admin Password">
+<button id="loginBtn">Login</button>
+<button id="logoutBtn" class="hidden">Logout</button>
+<p id="status">Please login to upload posts.</p>
 
-<div class="container" id="home">
-
-<section>
-<h2>🌍 Welcome to KHASS NEWS</h2>
-<p>Your trusted source for news from Azad Kashmir, Pakistan and around the world.</p>
-</section>
-
-<section id="latest">
-<h2>🔥 Latest News</h2>
-<div id="latestFeed" class="grid"></div>
-</section>
-
-<section id="today">
-<h2>📰 At Least 10 Posts Today</h2>
-<p>Latest posts published today appear below.</p>
-<div id="todayFeed" class="grid"></div>
-</section>
-
-<section id="videos">
-<h2>🎬 Video Posts</h2>
-<div id="videoFeed" class="grid"></div>
-</section>
-
-<section id="images">
-<h2>📸 Image Gallery</h2>
-<div id="imageFeed" class="grid"></div>
-</section>
-
-<section id="owner">
-<h2>👑 Owner / Admin Panel</h2>
-<div class="panel">
-<p>Publisher access</p>
-<button class="green" onclick="openPublisher()">➕ Create New Post</button>
-
-<form id="publisher" onsubmit="publishPost(event)">
-<h3>Publish New News</h3>
-
-<label>Post Category</label>
-<select id="category">
-<option value="news">Latest News</option>
-<option value="breaking">Breaking News</option>
-<option value="video">Video</option>
-<option value="image">Image</option>
-<option value="post">General Post</option>
+<div id="uploadBox" class="hidden">
+<h3>Upload New Post</h3>
+<input id="postTitle" placeholder="Post Title">
+<textarea id="postText" placeholder="Write your news or post"></textarea>
+<select id="postType">
+<option value="text">Text Post</option>
+<option value="image">Image Post</option>
+<option value="video">Video Post</option>
 </select>
-
-<label>News Title</label>
-<input id="title" required placeholder="Write news title">
-
-<label>News Description</label>
-<textarea id="description" required placeholder="Write news details"></textarea>
-
-<label>Upload Photo or Video</label>
-<input id="file" type="file" accept="image/*,video/*">
-
-<button class="green" type="submit">Publish Now</button>
-<button class="red" type="button" onclick="closePublisher()">Cancel</button>
-<p id="status" class="small"></p>
-</form>
+<input id="mediaFile" type="file" accept="image/*,video/*">
+<button id="publishBtn">Publish Post</button>
 </div>
 </section>
 
-<section id="contact">
-<h2>📞 Contact KHASS NEWS</h2>
-<p>WhatsApp: <a href="https://wa.me/923471182561">03471182561</a></p>
-<p>WhatsApp: <a href="https://wa.me/923498025424">03498025424</a></p>
+<section id="posts">
+<h2>Latest Posts — At Least 10</h2>
+<div id="feed">Loading posts...</div>
 </section>
 
-</div>
+<section class="panel" id="contact">
+<h3>Contact KHASS NEWS</h3>
+<p>WhatsApp: 03471182561</p>
+<p>WhatsApp: 03498025424</p>
+</section>
+</main>
 
-<footer>
-<h2>KHASS NEWS</h2>
-<p>Your Voice • Your News</p>
-<p>© 2026 KHASS NEWS. All Rights Reserved.</p>
-</footer>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-<script>
-const DB_NAME="KhassNewsDB";
-const STORE="media";
-let db;
+import {
+ getFirestore, collection, addDoc, getDocs, query,
+ orderBy, limit, serverTimestamp, doc, updateDoc, increment
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const request=indexedDB.open(DB_NAME,1);
-  request.onupgradeneeded=()=>{
-   request.result.createObjectStore(STORE);
-  };
-  request.onsuccess=()=>{db=request.result;resolve(db)};
-  request.onerror=()=>reject(request.error);
- });
-}
+import {
+ getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
-function saveMedia(id,file){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,"readwrite");
-  tx.objectStore(STORE).put(file,id);
-  tx.oncomplete=()=>resolve();
-  tx.onerror=()=>reject(tx.error);
- });
-}
+import {
+ getAuth, signInWithEmailAndPassword, signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-function getMedia(id){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,"readonly");
-  const req=tx.objectStore(STORE).get(id);
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
- });
-}
+// 1. Replace these values with your Firebase project details.
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.firebasestorage.app",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
 
-function deleteMedia(id){
- return new Promise(resolve=>{
-  const tx=db.transaction(STORE,"readwrite");
-  tx.objectStore(STORE).delete(id);
-  tx.oncomplete=resolve;
-  tx.onerror=resolve;
- });
-}
+// 2. Enter your Admin UID after creating the admin account.
+const ADMIN_UID = "YOUR_ADMIN_UID";
 
-let posts=[];
-let mediaURLs=[];
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const auth = getAuth(app);
 
-async function start(){
- try{
-  await openDB();
-  posts=JSON.parse(localStorage.getItem("khassPosts")||"[]");
-  await render();
- }catch(e){
-  document.getElementById("status").textContent=
-   "Storage unavailable. Please use a modern browser.";
+const $ = id => document.getElementById(id);
+
+onAuthStateChanged(auth, user => {
+ const isAdmin = user && user.uid === ADMIN_UID;
+ $("uploadBox").classList.toggle("hidden", !isAdmin);
+ $("logoutBtn").classList.toggle("hidden", !isAdmin);
+ $("loginBtn").classList.toggle("hidden", !!user);
+ $("status").textContent = isAdmin
+  ? "Admin is logged in."
+  : "Public visitor mode.";
+});
+
+$("loginBtn").onclick = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth, $("email").value, $("password").value
+  );
+  $("status").textContent = "Login successful.";
+ } catch(e) {
+  $("status").textContent = "Login error: " + e.message;
  }
-}
+};
 
-function savePosts(){
- localStorage.setItem("khassPosts",JSON.stringify(posts));
-}
+$("logoutBtn").onclick = () => signOut(auth);
 
-function openPublisher(){
- document.getElementById("publisher").style.display="block";
-}
-function closePublisher(){
- document.getElementById("publisher").style.display="none";
-}
-
-function todayKey(){
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-
-async function publishPost(e){
- e.preventDefault();
- const file=document.getElementById("file").files[0];
- const id=String(Date.now());
- const status=document.getElementById("status");
- const button=e.submitter;
- button.disabled=true;
- status.textContent="Saving post...";
-
- try{
-  if(file)await saveMedia(id,file);
-
-  const post={
-   id:id,
-   category:document.getElementById("category").value,
-   title:document.getElementById("title").value,
-   description:document.getElementById("description").value,
-   fileId:file?id:null,
-   fileType:file?file.type:"",
-   date:todayKey(),
-   created:new Date().toLocaleString(),
-   views:0,
-   likes:0
-  };
-
-  posts.unshift(post);
-  savePosts();
-  e.target.reset();
-  closePublisher();
-  await render();
-  status.textContent="Post published successfully!";
- }catch(error){
-  status.textContent="Could not save post. Please try again.";
+$("publishBtn").onclick = async () => {
+ if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+  alert("Only the Admin can publish posts.");
+  return;
  }
- button.disabled=false;
-}
 
-async function makeCard(p){
- const card=document.createElement("article");
- card.className="card";
+ const title = $("postTitle").value.trim();
+ const text = $("postText").value.trim();
+ const type = $("postType").value;
+ const file = $("mediaFile").files[0];
 
- if(p.fileId){
-  try{
-   const blob=await getMedia(p.fileId);
-   if(blob){
-    const url=URL.createObjectURL(blob);
-    mediaURLs.push(url);
-    const el=document.createElement(
-     p.fileType.startsWith("video")?"video":"img"
-    );
-    el.src=url;
-    if(el.tagName==="VIDEO")el.controls=true;
-    else el.alt=p.title;
-    card.appendChild(el);
+ if (!title && !text && !file) {
+  alert("Please enter a title, text or select a file.");
+  return;
+ }
+
+ const button = $("publishBtn");
+ button.disabled = true;
+ button.textContent = "Publishing...";
+
+ try {
+  let mediaURL = "";
+
+  if (file) {
+   const fileRef = ref(storage,
+    "posts/" + Date.now() + "_" + file.name);
+   await uploadBytes(fileRef, file);
+   mediaURL = await getDownloadURL(fileRef);
+  }
+
+  await addDoc(collection(db, "posts"), {
+   title, text, type, mediaURL,
+   views: 0,
+   createdAt: serverTimestamp()
+  });
+
+  $("postTitle").value = "";
+  $("postText").value = "";
+  $("mediaFile").value = "";
+  alert("Post published successfully!");
+  loadPosts();
+
+ } catch(e) {
+  alert("Upload error: " + e.message);
+ } finally {
+  button.disabled = false;
+  button.textContent = "Publish Post";
+ }
+};
+
+async function loadPosts() {
+ const feed = $("feed");
+ feed.innerHTML = "Loading posts...";
+
+ try {
+  const q = query(
+   collection(db, "posts"),
+   orderBy("createdAt", "desc"),
+   limit(10)
+  );
+
+  const snapshot = await getDocs(q);
+  feed.innerHTML = "";
+
+  if (snapshot.empty) {
+   feed.textContent = "No posts published yet.";
+   return;
+  }
+
+  snapshot.forEach(item => {
+   const p = item.data();
+   const card = document.createElement("article");
+   card.className = "post";
+
+   const title = document.createElement("h3");
+   title.textContent = p.title || "KHASS NEWS";
+   card.appendChild(title);
+
+   const content = document.createElement("p");
+   content.textContent = p.text || "";
+   card.appendChild(content);
+
+   if (p.mediaURL) {
+    let media;
+    if (p.type === "video") {
+     media = document.createElement("video");
+     media.controls = true;
+     media.playsInline = true;
+    } else {
+     media = document.createElement("img");
+     media.alt = p.title || "News image";
+    }
+    media.src = p.mediaURL;
+    card.appendChild(media);
    }
-  }catch(e){}
- }
 
- const content=document.createElement("div");
- content.className="content";
+   const meta = document.createElement("div");
+   meta.className = "meta";
 
- const tag=document.createElement("span");
- tag.className="small";
- tag.textContent=p.category.toUpperCase()+" • "+p.created;
+   const views = document.createElement("span");
+   views.textContent = "👁 " + (p.views || 0) + " Views";
 
- const heading=document.createElement("h3");
- heading.textContent=p.title;
+   const date = document.createElement("span");
+   date.textContent = p.createdAt
+    ? p.createdAt.toDate().toLocaleDateString()
+    : "Just now";
 
- const desc=document.createElement("p");
- desc.textContent=p.description;
+   meta.append(views, date);
+   card.appendChild(meta);
+   feed.appendChild(card);
 
- const meta=document.createElement("div");
- meta.className="meta";
- meta.textContent="👁 "+p.views+" Views | ❤️ "+p.likes+" Likes";
+   // Count one view per browser tab session per post.
+   const key = "seen_" + item.id;
+   if (!sessionStorage.getItem(key)) {
+    sessionStorage.setItem(key, "yes");
+    updateDoc(doc(db, "posts", item.id), {
+     views: increment(1)
+    }).then(() => {
+     views.textContent = "👁 " + ((p.views || 0) + 1) + " Views";
+    }).catch(console.error);
+   }
+  });
 
- const actions=document.createElement("div");
- actions.className="actions";
-
- const like=document.createElement("button");
- like.className="red";
- like.textContent="❤️ Like";
- like.onclick=()=>{
-  p.likes++;
-  savePosts();
-  render();
- };
-
- const share=document.createElement("button");
- share.className="green";
- share.textContent="↗ Share";
- share.onclick=()=>{
-  const text=p.title+" - "+p.description+" "+location.href;
-  if(navigator.share)navigator.share({title:p.title,text:text,url:location.href}).catch(()=>{});
-  else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
- };
-
- actions.append(like,share);
- content.append(tag,heading,desc,meta,actions);
- card.appendChild(content);
- return card;
-}
-
-async function render(){
- mediaURLs.forEach(URL.revokeObjectURL);
- mediaURLs=[];
-
- const ids=["latestFeed","todayFeed","videoFeed","imageFeed"];
- ids.forEach(id=>document.getElementById(id).innerHTML="");
-
- const today=posts.filter(p=>p.date===todayKey());
-
- const sections=[
-  {id:"latestFeed",items:posts.filter(p=>["news","breaking"].includes(p.category))},
-  {id:"todayFeed",items:today},
-  {id:"videoFeed",items:posts.filter(p=>p.fileType.startsWith("video"))},
-  {id:"imageFeed",items:posts.filter(p=>p.fileType.startsWith("image"))}
- ];
-
- for(const section of sections){
-  const feed=document.getElementById(section.id);
-  for(const p of section.items){
-   feed.appendChild(await makeCard(p));
-  }
-  if(!section.items.length){
-   feed.textContent="No posts available yet.";
-  }
+ } catch(e) {
+  feed.textContent = "Could not load posts: " + e.message;
  }
 }
 
-start();
+loadPosts();
 </script>
 </body>
 </html>
