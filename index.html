@@ -5,268 +5,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KHASS NEWS</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f3f6;color:#172033;font-family:Arial}
-header{background:#101e36;color:white;padding:18px;text-align:center}
-header h1{margin:0;color:#ffd23f}
-nav{background:#192b49;padding:12px;text-align:center;color:white}
-nav a{color:white;margin:8px;text-decoration:none}
-main{max-width:760px;margin:18px auto;padding:10px}
-.panel,.post{background:white;padding:16px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 9px #0001}
-input,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-button{background:#142b4e;color:white;font-weight:bold;cursor:pointer}
-.post img,.post video{width:100%;max-height:450px;object-fit:contain;border-radius:8px}
-.meta{display:flex;justify-content:space-between;color:#526078;margin-top:12px}
-.hidden{display:none}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef1f6;
+ color:#172033;
+}
+header{
+ background:#071a35;
+ color:white;
+ text-align:center;
+ padding:22px 10px;
+ border-bottom:4px solid #e63946;
+}
+header h1{
+ margin:0;
+ color:#ffd43b;
+ font-size:30px;
+ letter-spacing:2px;
+}
+header p{margin:7px 0 0}
+nav{
+ background:#102c50;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ padding:12px;
+ gap:18px;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:15px;
+}
+.welcome{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ margin-bottom:18px;
+ text-align:center;
+}
+.welcome h2{color:#102c50}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.tile{
+ min-height:115px;
+ border-radius:13px;
+ padding:18px 8px;
+ text-align:center;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-decoration:none;
+ box-shadow:0 4px 9px #0002;
+ transition:.2s;
+}
+.tile:active{transform:scale(.97)}
+.tile .emoji{font-size:30px}
+.tile h3{margin:8px 0 0;font-size:17px}
+.red{background:#d62839}
+.blue{background:#102c50}
+.gold{background:#d69b16}
+.green{background:#16865c}
+.purple{background:#6941a5}
+.teal{background:#087e8b}
+.section{
+ background:white;
+ padding:17px;
+ border-radius:12px;
+ margin-top:20px;
+}
+.section h2{
+ color:#102c50;
+ border-bottom:2px solid #e63946;
+ padding-bottom:9px;
+}
+.post{
+ background:#f5f6f9;
+ padding:14px;
+ margin:12px 0;
+ border-radius:10px;
+}
+.post img,.post video{
+ width:100%;
+ border-radius:9px;
+}
+.post-meta{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ color:#536176;
+ font-size:13px;
+}
+footer{
+ background:#071a35;
+ color:white;
+ padding:25px 12px;
+ text-align:center;
+ margin-top:25px;
+}
+footer a{color:#ffd43b}
+@media(max-width:360px){
+ .tile h3{font-size:14px}
+ .tile{min-height:100px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>KHASS NEWS</h1>
-<p>Latest News • Public Posts • Kashmir</p>
+<p>Truth • News • Kashmir • Public Voice</p>
 </header>
 
 <nav>
-<a href="#posts">Home</a>
-<a href="#admin">Admin</a>
+<a href="#home">Home</a>
+<a href="#posts">Latest Posts</a>
+<a href="#videos">Videos</a>
 <a href="#contact">Contact</a>
 </nav>
 
-<main>
-<section class="panel" id="admin">
-<h2>Owner / Admin Login</h2>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Admin Password">
-<button id="loginBtn">Login</button>
-<button id="logoutBtn" class="hidden">Logout</button>
-<p id="status">Please login to upload posts.</p>
+<main class="container" id="home">
 
-<div id="uploadBox" class="hidden">
-<h3>Upload New Post</h3>
-<input id="postTitle" placeholder="Post Title">
-<textarea id="postText" placeholder="Write your news or post"></textarea>
-<select id="postType">
-<option value="text">Text Post</option>
-<option value="image">Image Post</option>
-<option value="video">Video Post</option>
-</select>
-<input id="mediaFile" type="file" accept="image/*,video/*">
-<button id="publishBtn">Publish Post</button>
+<div class="welcome">
+<h2>Welcome to KHASS NEWS</h2>
+<p>Your Voice, Your News, Your Platform</p>
+</div>
+
+<h2>Explore KHASS NEWS</h2>
+
+<div class="grid">
+
+<a class="tile red" href="#posts">
+<div class="emoji">📰</div>
+<h3>Latest News</h3>
+</a>
+
+<a class="tile blue" href="#breaking">
+<div class="emoji">🚨</div>
+<h3>Breaking News</h3>
+</a>
+
+<a class="tile blue" href="#videos">
+<div class="emoji">🎬</div>
+<h3>Video Posts</h3>
+</a>
+
+<a class="tile red" href="#audio">
+<div class="emoji">🎧</div>
+<h3>Audio News</h3>
+</a>
+
+<a class="tile gold" href="#gallery">
+<div class="emoji">📸</div>
+<h3>Image Gallery</h3>
+</a>
+
+<a class="tile green" href="#posts">
+<div class="emoji">✍️</div>
+<h3>Text Posts</h3>
+</a>
+
+<a class="tile purple" href="#admin">
+<div class="emoji">👤</div>
+<h3>Admin Panel</h3>
+</a>
+
+<a class="tile teal" href="#contact">
+<div class="emoji">📞</div>
+<h3>Contact Us</h3>
+</a>
+
+<a class="tile red" href="#posts">
+<div class="emoji">🔥</div>
+<h3>Popular Posts</h3>
+</a>
+
+<a class="tile blue" href="#posts">
+<div class="emoji">👁️</div>
+<h3>Most Viewed</h3>
+</a>
+
+</div>
+
+<section class="section" id="breaking">
+<h2>🚨 Breaking News</h2>
+<p>Latest important updates will appear here.</p>
+</section>
+
+<section class="section" id="posts">
+<h2>📰 Latest Posts — At Least 10</h2>
+<p>New public posts will appear here after online publishing is connected.</p>
+<div id="postFeed">
+<div class="post">No posts published yet.</div>
 </div>
 </section>
 
-<section id="posts">
-<h2>Latest Posts — At Least 10</h2>
-<div id="feed">Loading posts...</div>
+<section class="section" id="videos">
+<h2>🎬 Video Posts</h2>
+<p>Videos will appear here.</p>
 </section>
 
-<section class="panel" id="contact">
-<h3>Contact KHASS NEWS</h3>
+<section class="section" id="audio">
+<h2>🎧 Audio News</h2>
+<p>Audio news will appear here.</p>
+</section>
+
+<section class="section" id="gallery">
+<h2>📸 Image Gallery</h2>
+<p>News images will appear here.</p>
+</section>
+
+<section class="section" id="admin">
+<h2>👤 Owner / Admin</h2>
+<p>Admin upload system will be connected with secure login.</p>
+</section>
+
+<section class="section" id="contact">
+<h2>📞 Contact KHASS NEWS</h2>
 <p>WhatsApp: 03471182561</p>
 <p>WhatsApp: 03498025424</p>
+<a href="https://wa.me/923471182561">Contact on WhatsApp</a>
 </section>
+
 </main>
 
-<script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+<footer>
+<h2>KHASS NEWS</h2>
+<p>Voice of the People</p>
+<p>© 2026 KHASS NEWS</p>
+</footer>
 
-import {
- getFirestore, collection, addDoc, getDocs, query,
- orderBy, limit, serverTimestamp, doc, updateDoc, increment
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-import {
- getStorage, ref, uploadBytes, getDownloadURL
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
-
-import {
- getAuth, signInWithEmailAndPassword, signOut,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-// 1. Replace these values with your Firebase project details.
-const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
- authDomain: "YOUR_PROJECT.firebaseapp.com",
- projectId: "YOUR_PROJECT_ID",
- storageBucket: "YOUR_PROJECT.firebasestorage.app",
- messagingSenderId: "YOUR_SENDER_ID",
- appId: "YOUR_APP_ID"
-};
-
-// 2. Enter your Admin UID after creating the admin account.
-const ADMIN_UID = "YOUR_ADMIN_UID";
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const storage = getStorage(app);
-const auth = getAuth(app);
-
-const $ = id => document.getElementById(id);
-
-onAuthStateChanged(auth, user => {
- const isAdmin = user && user.uid === ADMIN_UID;
- $("uploadBox").classList.toggle("hidden", !isAdmin);
- $("logoutBtn").classList.toggle("hidden", !isAdmin);
- $("loginBtn").classList.toggle("hidden", !!user);
- $("status").textContent = isAdmin
-  ? "Admin is logged in."
-  : "Public visitor mode.";
-});
-
-$("loginBtn").onclick = async () => {
- try {
-  await signInWithEmailAndPassword(
-   auth, $("email").value, $("password").value
-  );
-  $("status").textContent = "Login successful.";
- } catch(e) {
-  $("status").textContent = "Login error: " + e.message;
- }
-};
-
-$("logoutBtn").onclick = () => signOut(auth);
-
-$("publishBtn").onclick = async () => {
- if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
-  alert("Only the Admin can publish posts.");
-  return;
- }
-
- const title = $("postTitle").value.trim();
- const text = $("postText").value.trim();
- const type = $("postType").value;
- const file = $("mediaFile").files[0];
-
- if (!title && !text && !file) {
-  alert("Please enter a title, text or select a file.");
-  return;
- }
-
- const button = $("publishBtn");
- button.disabled = true;
- button.textContent = "Publishing...";
-
- try {
-  let mediaURL = "";
-
-  if (file) {
-   const fileRef = ref(storage,
-    "posts/" + Date.now() + "_" + file.name);
-   await uploadBytes(fileRef, file);
-   mediaURL = await getDownloadURL(fileRef);
-  }
-
-  await addDoc(collection(db, "posts"), {
-   title, text, type, mediaURL,
-   views: 0,
-   createdAt: serverTimestamp()
-  });
-
-  $("postTitle").value = "";
-  $("postText").value = "";
-  $("mediaFile").value = "";
-  alert("Post published successfully!");
-  loadPosts();
-
- } catch(e) {
-  alert("Upload error: " + e.message);
- } finally {
-  button.disabled = false;
-  button.textContent = "Publish Post";
- }
-};
-
-async function loadPosts() {
- const feed = $("feed");
- feed.innerHTML = "Loading posts...";
-
- try {
-  const q = query(
-   collection(db, "posts"),
-   orderBy("createdAt", "desc"),
-   limit(10)
-  );
-
-  const snapshot = await getDocs(q);
-  feed.innerHTML = "";
-
-  if (snapshot.empty) {
-   feed.textContent = "No posts published yet.";
-   return;
-  }
-
-  snapshot.forEach(item => {
-   const p = item.data();
-   const card = document.createElement("article");
-   card.className = "post";
-
-   const title = document.createElement("h3");
-   title.textContent = p.title || "KHASS NEWS";
-   card.appendChild(title);
-
-   const content = document.createElement("p");
-   content.textContent = p.text || "";
-   card.appendChild(content);
-
-   if (p.mediaURL) {
-    let media;
-    if (p.type === "video") {
-     media = document.createElement("video");
-     media.controls = true;
-     media.playsInline = true;
-    } else {
-     media = document.createElement("img");
-     media.alt = p.title || "News image";
-    }
-    media.src = p.mediaURL;
-    card.appendChild(media);
-   }
-
-   const meta = document.createElement("div");
-   meta.className = "meta";
-
-   const views = document.createElement("span");
-   views.textContent = "👁 " + (p.views || 0) + " Views";
-
-   const date = document.createElement("span");
-   date.textContent = p.createdAt
-    ? p.createdAt.toDate().toLocaleDateString()
-    : "Just now";
-
-   meta.append(views, date);
-   card.appendChild(meta);
-   feed.appendChild(card);
-
-   // Count one view per browser tab session per post.
-   const key = "seen_" + item.id;
-   if (!sessionStorage.getItem(key)) {
-    sessionStorage.setItem(key, "yes");
-    updateDoc(doc(db, "posts", item.id), {
-     views: increment(1)
-    }).then(() => {
-     views.textContent = "👁 " + ((p.views || 0) + 1) + " Views";
-    }).catch(console.error);
-   }
-  });
-
- } catch(e) {
-  feed.textContent = "Could not load posts: " + e.message;
- }
-}
-
-loadPosts();
-</script>
 </body>
 </html>
-const firebaseConfig = {
-  apiKey: "AIza...",
-  authDomain: "...",
-  projectId: "...",
-  storageBucket: "...",
-  messagingSenderId: "...",
-  appId: "..."
-};
