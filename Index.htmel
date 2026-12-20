@@ -1,136 +1,56 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHASS NEWS</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f4f9;color:#172033}
-header{background:#102b50;color:white;text-align:center;padding:22px}
-header h1{margin:0;font-size:30px}
-header p{margin:7px}
-nav{display:flex;justify-content:center;gap:18px;background:white;padding:15px;flex-wrap:wrap}
-nav a{color:#17365d;text-decoration:none;font-weight:bold}
-main{max-width:750px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 9px #0001}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd4df;border-radius:7px}
-textarea{min-height:90px}
-button{background:#1765c1;color:white;border:0;padding:11px 18px;border-radius:7px;margin:5px;cursor:pointer}
-.post{border-bottom:1px solid #ddd;padding:12px 0}
-.post img,.post video{max-width:100%}
-.admin{background:#eaf2ff}
-.hidden{display:none}
-footer{text-align:center;padding:20px;color:#777}
-</style>
-</head>
-<body>
+<!-- KHASS NEWS OWNER PANEL -->
+<section id="owner-panel" style="background:#172a49;padding:20px;border-radius:15px;margin:25px 0;color:white">
+  <h2>👑 KHASS NEWS OWNER PANEL</h2>
 
-<header>
-<h1>KHASS NEWS</h1>
-<p>YOUR VOICE. YOUR WORLD.</p>
-<p>NEWS • VIDEO • AUDIO • PHOTOS</p>
-</header>
+  <div id="owner-login">
+    <h3>Owner Login</h3>
+    <input id="owner-email" type="email" placeholder="Owner Email">
+    <input id="owner-password" type="password" placeholder="Password">
+    <button onclick="ownerLogin()" style="background:#159b67">Login</button>
+    <p id="owner-message"></p>
+  </div>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#news">News</a>
-<a href="#upload">Upload</a>
-<a href="#dashboard">Dashboard</a>
-</nav>
-
-<main>
-
-<section class="card" id="home">
-<h2>Welcome to KHASS NEWS</h2>
-<p>Share your news, photos, videos and voice.</p>
-<p dir="rtl">خوش آمدید! خبریں، تصاویر، ویڈیوز اور آوازیں شیئر کریں۔</p>
+  <div id="owner-dashboard" hidden>
+    <h3>Welcome, Owner!</h3>
+    <p>You can manage your news website here.</p>
+    <button onclick="document.getElementById('postForm').style.display='block'">➕ Add News</button>
+    <button onclick="showOwnerPosts()">📰 Manage Posts</button>
+    <div id="owner-post-list"></div>
+    <button onclick="ownerLogout()" style="background:#e52b40">Logout</button>
+  </div>
 </section>
-
-<section class="card admin" id="dashboard">
-<h2>Owner & Admin Dashboard</h2>
-<p>Owner: Main Account</p>
-<p>Admin management area</p>
-<label>Admin name</label>
-<input id="adminName" placeholder="Enter admin name">
-<button onclick="addAdmin()">Add Admin</button>
-<div id="adminList"></div>
-<p class="muted">یہ ابھی ڈیمو ڈیش بورڈ ہے۔ حقیقی محفوظ ایڈمن اکاؤنٹس اگلے بیک اینڈ مرحلے میں بنیں گے۔</p>
-</section>
-
-<section class="card" id="upload">
-<h2>Create News / Post</h2>
-<textarea id="postText" placeholder="Write your news here..."></textarea>
-<label>Upload Photo, Video or Audio</label>
-<input type="file" id="media" accept="image/*,video/*,audio/*">
-<button onclick="publishPost()">Publish Post</button>
-</section>
-
-<section class="card" id="news">
-<h2>Latest News & Posts</h2>
-<div id="feed">
-<div class="post">
-<h3>KHASS NEWS</h3>
-<p>Welcome to our platform!</p>
-</div>
-</div>
-</section>
-
-</main>
-
-<footer>© 2026 KHASS NEWS</footer>
 
 <script>
-function addAdmin(){
-const name=document.getElementById("adminName").value.trim();
-if(!name)return alert("Enter admin name");
-const item=document.createElement("p");
-item.textContent="Admin: "+name;
-document.getElementById("adminList").appendChild(item);
-document.getElementById("adminName").value="";
+/*
+  DEMO ONLY:
+  This is not secure authentication.
+  Replace it with Firebase Authentication
+  and server-side authorization before publishing.
+*/
+
+function ownerLogin(){
+  document.getElementById("owner-message").textContent =
+    "Secure Firebase login is not connected yet. Please set up Firebase Authentication.";
 }
 
-function publishPost(){
-const text=document.getElementById("postText").value.trim();
-const file=document.getElementById("media").files[0];
-if(!text && !file)return alert("Write a post or select media");
-
-const post=document.createElement("div");
-post.className="post";
-
-const heading=document.createElement("h3");
-heading.textContent="KHASS NEWS";
-post.appendChild(heading);
-
-if(text){
-const paragraph=document.createElement("p");
-paragraph.textContent=text;
-post.appendChild(paragraph);
+function ownerLogout(){
+  document.getElementById("owner-dashboard").hidden=true;
+  document.getElementById("owner-login").hidden=false;
 }
 
-if(file){
-const url=URL.createObjectURL(file);
-let media;
-if(file.type.startsWith("image/")){
-media=document.createElement("img");
-}else if(file.type.startsWith("video/")){
-media=document.createElement("video");
-media.controls=true;
-}else if(file.type.startsWith("audio/")){
-media=document.createElement("audio");
-media.controls=true;
-}else{
-return alert("Unsupported file");
-}
-media.src=url;
-post.appendChild(media);
-}
-
-document.getElementById("feed").prepend(post);
-document.getElementById("postText").value="";
-document.getElementById("media").value="";
+function showOwnerPosts(){
+  const box=document.getElementById("owner-post-list");
+  box.innerHTML="";
+  if(!posts.length){
+    box.textContent="No posts yet.";
+    return;
+  }
+  posts.forEach(p=>{
+    const item=document.createElement("p");
+    item.textContent=p.title+" | Views: "+p.views+" | Likes: "+p.likes;
+    box.appendChild(item);
+  });
 }
 </script>
-</body>
-</html>
+<!-- END OWNER PANEL -->
