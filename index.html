@@ -4,313 +4,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHASS NEWS</title>
-
+<title>KHASS NEWS | Your Voice Your News</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172033;
-}
-
-header {
-    background: #0756a5;
-    color: white;
-    padding: 22px;
-    text-align: center;
-    border-bottom: 5px solid #16a34a;
-}
-
-header h1 {
-    font-size: 32px;
-    letter-spacing: 2px;
-}
-
-header p {
-    margin-top: 7px;
-}
-
-.layout {
-    display: flex;
-    min-height: 80vh;
-}
-
-.sidebar {
-    width: 230px;
-    flex-shrink: 0;
-    background: #083b70;
-    padding: 20px 12px;
-}
-
-.sidebar h3 {
-    color: #22c55e;
-    margin: 10px 12px 20px;
-}
-
-.sidebar a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 13px 12px;
-    margin-bottom: 6px;
-    border-radius: 6px;
-    font-weight: bold;
-}
-
-.sidebar a:hover {
-    background: #dc2626;
-}
-
-.main {
-    flex: 1;
-    min-width: 0;
-    padding: 20px;
-}
-
-.breaking {
-    background: #dc2626;
-    color: white;
-    text-align: center;
-    padding: 13px;
-    font-weight: bold;
-}
-
-.welcome {
-    background: white;
-    padding: 25px;
-    text-align: center;
-    border-radius: 12px;
-    border-top: 5px solid #0756a5;
-}
-
-.welcome h2 {
-    color: #0756a5;
-    margin-bottom: 12px;
-}
-
-.welcome p {
-    line-height: 1.8;
-}
-
-.section-title {
-    background: #0756a5;
-    color: white;
-    padding: 13px;
-    margin: 22px 0 15px;
-    border-left: 6px solid #16a34a;
-    border-radius: 5px;
-}
-
-.card {
-    background: white;
-    padding: 18px;
-    margin-bottom: 15px;
-    border-radius: 9px;
-    border-left: 5px solid #16a34a;
-}
-
-.card h3 {
-    color: #0756a5;
-    margin-bottom: 10px;
-}
-
-.card p {
-    line-height: 1.7;
-}
-
-.whatsapp {
-    display: block;
-    background: #16a34a;
-    color: white;
-    padding: 13px;
-    margin: 12px 0;
-    text-decoration: none;
-    border-radius: 7px;
-    text-align: center;
-    font-weight: bold;
-}
-
-.whatsapp:hover {
-    background: #12833c;
-}
-
-footer {
-    background: #083b70;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    border-top: 5px solid #16a34a;
-}
-
-@media(max-width: 600px) {
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 10px;
-    }
-
-    .sidebar h3 {
-        margin: 8px;
-    }
-
-    .sidebar a {
-        display: inline-block;
-        padding: 10px;
-        margin: 3px;
-        font-size: 13px;
-    }
-
-    .main {
-        padding: 12px;
-    }
-
-    header h1 {
-        font-size: 26px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101a2b;color:#fff}
+header{background:linear-gradient(120deg,#092c54dd,#101a2bdd),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400');background-size:cover;background-position:center;padding:35px 15px;text-align:center;border-bottom:4px solid #f5bd22}
+header h1{font-size:38px;margin:8px;color:#fff}
+header h1 span{color:#ffcc19}
+header p{margin:8px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#172a49;padding:13px;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;padding:10px 13px;border-radius:7px;font-weight:bold}
+nav a:hover{background:#e83b3b}
+.ticker{background:#d71935;padding:12px;font-weight:bold;overflow:hidden}
+.container{max-width:1200px;margin:auto;padding:15px}
+.section{margin:25px 0}
+.section h2{border-left:5px solid #ffca28;padding:10px;background:#1c3457}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.card{background:#1c2d49;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0005}
+.card img,.card video{width:100%;max-height:260px;object-fit:cover}
+.card-body{padding:15px}
+.card h3{margin-top:0}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#cbd5e1;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:7px;padding:10px 13px;color:white;background:#1769d2;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.red{background:#e52b40}
+.green{background:#159b67}
+.purple{background:#823bd2}
+.orange{background:#e98517}
+.yellow{background:#d4a600;color:#111}
+form{background:#1c2d49;padding:20px;border-radius:12px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border-radius:7px;border:1px solid #52647e;background:#fff;color:#111}
+textarea{min-height:100px}
+.preview{max-width:100%;max-height:250px;margin:10px 0}
+footer{text-align:center;padding:30px;background:#071326;margin-top:35px}
+footer a{color:#ffcf38}
+#postForm{display:none}
+.badge{display:inline-block;background:#e42c3c;padding:5px 9px;border-radius:5px;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>KHASS NEWS</h1>
-    <p>Your Voice • Your News • Your World</p>
-    <p>آپ کی آواز • آپ کی خبریں • آپ کی دنیا</p>
+<h1>KHASS <span>NEWS</span></h1>
+<h3>Your Voice • Your News</h3>
+<p>News | Videos | Images | Updates</p>
 </header>
 
-<div class="breaking">
-    🔴 BREAKING NEWS | تازہ ترین خبریں
-</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#latest">Latest News</a>
+<a href="#videos">Videos</a>
+<a href="#images">Images</a>
+<a href="#posts">Posts</a>
+<a href="#contact">Contact</a>
+</nav>
 
-<div class="layout">
+<div class="ticker">🔴 BREAKING NEWS &nbsp; | &nbsp; Welcome to KHASS NEWS — Your Voice, Your News</div>
 
-<aside class="sidebar">
-    <h3>☰ MAIN MENU</h3>
+<main class="container" id="home">
 
-    <a href="#home">🏠 Home</a>
-    <a href="#news">📰 Latest News</a>
-    <a href="#pakistan">🇵🇰 Pakistan</a>
-    <a href="#world">🌍 World</a>
-    <a href="#photos">📷 Photos</a>
-    <a href="#videos">🎥 Videos</a>
-    <a href="#about">ℹ About Us</a>
-    <a href="#contact">☎ Contact Us</a>
-</aside>
-
-<main class="main">
-
-<section class="welcome" id="home">
-    <h2>Welcome to KHASS NEWS</h2>
-
-    <p>
-        Get the latest news, important updates
-        and stories from Pakistan and around the world.
-    </p>
-
-    <p dir="rtl">
-        پاکستان اور دنیا بھر کی تازہ خبریں اور اہم معلومات
-        اب ایک ہی جگہ پر۔
-    </p>
+<section class="section">
+<h2>🌍 Welcome to KHASS NEWS</h2>
+<p>Your trusted platform for latest news, videos, pictures and updates from Azad Kashmir and around the world.</p>
 </section>
 
-<h2 class="section-title" id="news">
-    📰 Latest News | تازہ خبریں
-</h2>
+<section class="section">
+<h2>🔴 Latest News</h2>
+<div class="grid" id="latest"></div>
+</section>
 
-<div class="card">
-    <h3>Welcome to KHASS NEWS</h3>
-    <p>
-        Our news platform is being developed.
-        Stay connected for the latest updates.
-    </p>
-</div>
+<section class="section" id="videos">
+<h2>🎬 Latest Videos</h2>
+<div class="grid" id="videoFeed"></div>
+</section>
 
-<div class="card" id="pakistan">
-    <h3>🇵🇰 Pakistan News</h3>
-    <p>Read the latest news and updates from Pakistan.</p>
-</div>
+<section class="section" id="images">
+<h2>📸 Image Gallery</h2>
+<div class="grid" id="imageFeed"></div>
+</section>
 
-<div class="card" id="world">
-    <h3>🌍 World News</h3>
-    <p>Stay connected with important news around the world.</p>
-</div>
+<section class="section" id="posts">
+<h2>📰 All Posts</h2>
+<div class="grid" id="allPosts"></div>
+</section>
 
-<div class="card" id="photos">
-    <h3>📷 Photos</h3>
-    <p>News photos will appear here.</p>
-</div>
+<section class="section">
+<h2>🔐 News Publisher</h2>
+<p>Use this demo publisher to test creating news posts.</p>
+<button class="green" onclick="toggleForm()">➕ Create New Post</button>
 
-<div class="card" id="videos">
-    <h3>🎥 Videos</h3>
-    <p>News videos will appear here.</p>
-</div>
+<form id="postForm" onsubmit="addPost(event)">
+<h3>Create News Post</h3>
 
-<h2 class="section-title" id="about">
-    ℹ About KHASS NEWS
-</h2>
+<label>Post Type</label>
+<select id="type">
+<option value="news">Latest News</option>
+<option value="video">Video</option>
+<option value="image">Image</option>
+<option value="post">General Post</option>
+</select>
 
-<div class="card">
-    <p>
-        KHASS NEWS is a platform for sharing news,
-        information and important updates.
-    </p>
+<label>News Title</label>
+<input id="title" required placeholder="Enter news title">
 
-    <p dir="rtl">
-        خاص نیوز خبروں، معلومات اور اہم واقعات
-        کو لوگوں تک پہنچانے کا ایک پلیٹ فارم ہے۔
-    </p>
-</div>
+<label>News Description</label>
+<textarea id="description" required placeholder="Write your news here"></textarea>
 
-<h2 class="section-title" id="contact">
-    ☎ Contact Us | رابطہ کریں
-</h2>
+<label>Upload Image or Video</label>
+<input type="file" id="media" accept="image/*,video/*">
+<div id="preview"></div>
 
-<div class="card">
-    <h3>Contact KHASS NEWS on WhatsApp</h3>
+<button type="submit" class="green">Publish Post</button>
+</form>
+</section>
 
-    <p>WhatsApp Number 1:</p>
-    <a class="whatsapp"
-       href="https://wa.me/923471182561"
-       target="_blank">
-       WhatsApp: 03471182561
-    </a>
-
-    <p>WhatsApp Number 2:</p>
-    <a class="whatsapp"
-       href="https://wa.me/923498025424"
-       target="_blank">
-       WhatsApp: 03498025424
-    </a>
-</div>
+<section class="section" id="contact">
+<h2>📞 Contact KHASS NEWS</h2>
+<p>WhatsApp Contact Numbers</p>
+<p><a href="https://wa.me/923471182561">03471182561</a></p>
+<p><a href="https://wa.me/923498025424">03498025424</a></p>
+</section>
 
 </main>
-</div>
 
 <footer>
-    <h2>KHASS NEWS</h2>
-    <p>Your Voice • Your News • Your World</p>
-    <p>© 2026 KHASS NEWS. All Rights Reserved.</p>
+<h2>KHASS NEWS</h2>
+<p>Your Voice • Your News</p>
+<p>Stay Connected With Us</p>
+<p>© 2026 KHASS NEWS. All Rights Reserved.</p>
 </footer>
 
+<script>
+let posts = [];
+let mediaURL = "";
+let mediaKind = "";
+
+function toggleForm(){
+ const f=document.getElementById("postForm");
+ f.style.display=f.style.display==="block"?"none":"block";
+}
+
+document.getElementById("media").addEventListener("change",function(){
+ const file=this.files[0];
+ const preview=document.getElementById("preview");
+ preview.innerHTML="";
+ mediaURL="";
+ mediaKind="";
+ if(!file)return;
+ mediaURL=URL.createObjectURL(file);
+ mediaKind=file.type.startsWith("video")?"video":"image";
+ if(mediaKind==="video"){
+ preview.innerHTML='<video class="preview" controls src="'+mediaURL+'"></video>';
+ }else{
+ preview.innerHTML='<img class="preview" src="'+mediaURL+'">';
+ }
+});
+
+function addPost(e){
+ e.preventDefault();
+ const post={
+ id:Date.now(),
+ type:document.getElementById("type").value,
+ title:document.getElementById("title").value,
+ description:document.getElementById("description").value,
+ url:mediaURL,
+ mediaKind:mediaKind,
+ views:0,
+ likes:0
+ };
+ posts.unshift(post);
+ render();
+ e.target.reset();
+ document.getElementById("preview").innerHTML="";
+ mediaURL="";
+ mediaKind="";
+ alert("Post added in this browser session!");
+}
+
+function makeCard(p){
+ const card=document.createElement("article");
+ card.className="card";
+ let media="";
+ if(p.url && p.mediaKind==="video"){
+ const v=document.createElement("video");
+ v.src=p.url;v.controls=true;
+ card.appendChild(v);
+ }else if(p.url){
+ const img=document.createElement("img");
+ img.src=p.url;img.alt=p.title;
+ card.appendChild(img);
+ }
+ const body=document.createElement("div");
+ body.className="card-body";
+ const title=document.createElement("h3");
+ title.textContent=p.title;
+ const desc=document.createElement("p");
+ desc.textContent=p.description;
+ const meta=document.createElement("div");
+ meta.className="meta";
+ meta.textContent="👁 "+p.views+" Views  |  ❤️ "+p.likes+" Likes";
+ const actions=document.createElement("div");
+ actions.className="actions";
+ const like=document.createElement("button");
+ like.className="red";
+ like.textContent="❤️ Like";
+ like.onclick=()=>{p.likes++;render()};
+ const share=document.createElement("button");
+ share.className="green";
+ share.textContent="↗ Share";
+ share.onclick=()=>sharePost(p);
+ const comment=document.createElement("button");
+ comment.className="purple";
+ comment.textContent="💬 Comment";
+ comment.onclick=()=>alert("Online comments will be added with the database.");
+ actions.append(like,share,comment);
+ body.append(title,desc,meta,actions);
+ card.appendChild(body);
+ return card;
+}
+
+function render(){
+ const latest=document.getElementById("latest");
+ const videos=document.getElementById("videoFeed");
+ const images=document.getElementById("imageFeed");
+ const all=document.getElementById("allPosts");
+ [latest,videos,images,all].forEach(x=>x.innerHTML="");
+ posts.forEach(p=>{
+ all.appendChild(makeCard(p));
+ if(p.type==="video")videos.appendChild(makeCard(p));
+ if(p.type==="image")images.appendChild(makeCard(p));
+ if(p.type==="news")latest.appendChild(makeCard(p));
+ });
+}
+
+function sharePost(p){
+ const url=location.href;
+ const text=p.title+" - "+p.description+" "+url;
+ if(navigator.share){
+ navigator.share({title:p.title,text:text,url:url}).catch(()=>{});
+ }else{
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+ }
+}
+
+render();
+</script>
 </body>
 </html>
-body {
-    background-image:
-    linear-gradient(rgba(255,255,255,0.82), rgba(255,255,255,0.82)),
-    url("https://upload.wikimedia.org/wikipedia/commons/4/4a/Flag_of_Azad_Kashmir.svg");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-}
