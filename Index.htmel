@@ -1,56 +1,1083 @@
 
-<!-- KHASS NEWS OWNER PANEL -->
-<section id="owner-panel" style="background:#172a49;padding:20px;border-radius:15px;margin:25px 0;color:white">
-  <h2>👑 KHASS NEWS OWNER PANEL</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101528">
+<title>KHASS NEWS | Social News</title>
 
-  <div id="owner-login">
-    <h3>Owner Login</h3>
-    <input id="owner-email" type="email" placeholder="Owner Email">
-    <input id="owner-password" type="password" placeholder="Password">
-    <button onclick="ownerLogin()" style="background:#159b67">Login</button>
-    <p id="owner-message"></p>
-  </div>
+<style>
+:root{
+--bg:#f4f6fb;
+--surface:#ffffff;
+--surface2:#edf0f7;
+--text:#172039;
+--muted:#78839a;
+--line:#e4e8f0;
+--primary:#6657ed;
+--primary2:#8b5cf6;
+--green:#16a36a;
+--shadow:0 5px 25px rgba(20,30,60,.06);
+}
+body.dark{
+--bg:#101528;
+--surface:#1b2540;
+--surface2:#27324d;
+--text:#f4f6ff;
+--muted:#a6b0c6;
+--line:#35415e;
+--shadow:0 5px 25px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+transition:.25s;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+height:68px;
+background:var(--surface);
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:20;
+}
+.topinner{
+max-width:1250px;
+height:100%;
+margin:auto;
+padding:0 16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+.logo{
+font-size:25px;
+font-weight:950;
+letter-spacing:-1px;
+color:var(--primary);
+}
+.logo span{color:var(--text)}
+.search{
+max-width:390px;
+flex:1;
+}
+.search input{
+width:100%;
+border:0;
+border-radius:30px;
+background:var(--surface2);
+color:var(--text);
+padding:12px 18px;
+outline:none;
+}
+.top-actions{display:flex;gap:8px}
+.iconbtn{
+border:0;
+background:var(--surface2);
+color:var(--text);
+border-radius:12px;
+padding:11px;
+}
+.layout{
+max-width:1250px;
+margin:auto;
+padding:18px 14px;
+display:grid;
+grid-template-columns:220px minmax(0,620px) 260px;
+gap:20px;
+align-items:start;
+}
+.panel{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:17px;
+box-shadow:var(--shadow);
+}
+.sidebar{
+padding:13px;
+position:sticky;
+top:85px;
+}
+.navitem{
+display:flex;
+align-items:center;
+gap:13px;
+padding:13px;
+margin:4px 0;
+border:0;
+background:transparent;
+color:var(--text);
+width:100%;
+text-align:left;
+border-radius:11px;
+font-weight:700;
+}
+.navitem:hover,.navitem.active{
+background:#6657ed18;
+color:var(--primary);
+}
+.navitem span{font-size:20px}
+.main{min-width:0}
+.rightbar{
+position:sticky;
+top:85px;
+}
+.profile{
+padding:17px;
+text-align:center;
+}
+.avatar{
+width:57px;
+height:57px;
+border-radius:50%;
+background:linear-gradient(135deg,#6556ee,#c052c9);
+display:grid;
+place-items:center;
+font-size:25px;
+color:white;
+margin:auto auto 10px;
+font-weight:bold;
+}
+.muted{color:var(--muted);font-size:13px}
+.primary{
+background:linear-gradient(120deg,#6556ed,#9059df);
+color:white;
+border:0;
+border-radius:11px;
+padding:12px 17px;
+font-weight:800;
+}
+.secondary{
+background:var(--surface2);
+color:var(--text);
+border:0;
+border-radius:10px;
+padding:10px 14px;
+font-weight:700;
+}
+.full{width:100%}
+.page{display:none}
+.page.active{display:block}
+.hero{
+padding:23px;
+border-radius:18px;
+background:linear-gradient(120deg,#252d6d,#6547c7,#a04dc5);
+color:white;
+margin-bottom:17px;
+}
+.hero h1{margin:0 0 9px;font-size:28px}
+.hero p{line-height:1.6;margin:0 0 15px;color:#e7e6ff}
+.quickgrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+margin-bottom:17px;
+}
+.quick{
+padding:14px 5px;
+text-align:center;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:14px;
+color:var(--text);
+font-weight:bold;
+}
+.quick span{display:block;font-size:24px;margin-bottom:7px}
+.quick small{font-size:12px}
+.composer{padding:15px;margin-bottom:17px}
+.composer-top{
+display:flex;
+gap:11px;
+align-items:center;
+}
+.miniavatar{
+width:39px;height:39px;border-radius:50%;
+background:#6657ed;color:white;
+display:grid;place-items:center;font-weight:bold;
+flex-shrink:0;
+}
+.composer textarea{
+flex:1;
+width:100%;
+min-height:48px;
+resize:vertical;
+border:0;
+background:var(--surface2);
+color:var(--text);
+border-radius:12px;
+padding:13px;
+outline:none;
+}
+.compose-actions{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+.compose-actions button{
+flex:1;
+min-width:75px;
+}
+.sectionhead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin:17px 0 12px;
+}
+.sectionhead h2{font-size:20px;margin:0}
+.post{padding:16px;margin-bottom:15px}
+.posthead{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.postinfo{flex:1;min-width:0}
+.postinfo strong{display:block}
+.postinfo small{color:var(--muted)}
+.postmenu{
+background:var(--surface2);
+border:0;
+color:var(--text);
+border-radius:8px;
+padding:8px;
+}
+.posttitle{font-size:17px;margin:17px 0 8px}
+.posttext{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.postmedia{
+display:block;
+width:100%;
+max-height:430px;
+object-fit:contain;
+border-radius:12px;
+margin-top:12px;
+background:#111;
+}
+.post audio{width:100%;margin-top:12px}
+.poststats{
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:13px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+}
+.postactions{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+padding-top:10px;
+}
+.postactions button{
+border:0;
+background:transparent;
+color:var(--muted);
+padding:10px 3px;
+border-radius:8px;
+font-weight:bold;
+}
+.postactions button:hover{background:var(--surface2)}
+.postactions button.liked{color:#e94f78}
+.comments{margin-top:12px}
+.comments input{
+width:100%;
+padding:11px;
+border:1px solid var(--line);
+background:var(--surface2);
+color:var(--text);
+border-radius:10px;
+}
+.comment{
+padding:9px;
+margin-top:7px;
+border-radius:9px;
+background:var(--surface2);
+font-size:13px;
+}
+.trending{padding:17px;margin-bottom:14px}
+.trend{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-weight:bold;
+font-size:14px;
+}
+.trend:last-child{border:0}
+.trend small{display:block;color:var(--muted);margin-top:5px}
+input,textarea,select{
+font-size:15px;
+}
+.formcard{padding:18px;margin-bottom:15px}
+.formcard input,.formcard textarea,.formcard select{
+width:100%;
+padding:12px;
+border:1px solid var(--line);
+background:var(--surface2);
+color:var(--text);
+border-radius:10px;
+margin:7px 0 14px;
+}
+.formcard label{font-size:13px;font-weight:bold}
+.statgrid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.stat{
+padding:18px;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:14px;
+}
+.stat strong{font-size:26px;display:block;color:var(--primary)}
+.stat small{color:var(--muted)}
+.whatsapp{
+display:block;
+text-decoration:none;
+text-align:center;
+color:white;
+background:#168c53;
+padding:13px;
+border-radius:10px;
+margin-top:10px;
+font-weight:bold;
+}
+.settingrow{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:14px 0;
+border-bottom:1px solid var(--line);
+}
+.settingrow select{max-width:140px}
+.empty{
+padding:30px 15px;
+text-align:center;
+color:var(--muted);
+}
+footer{
+padding:25px;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+}
+.mobilebottom{
+display:none;
+}
+.hidden{display:none!important}
+@media(max-width:950px){
+.layout{grid-template-columns:190px minmax(0,1fr)}
+.rightbar{display:none}
+}
+@media(max-width:650px){
+.topbar{height:60px}
+.topinner{padding:0 10px}
+.logo{font-size:21px}
+.search{max-width:none}
+.search input{padding:10px}
+.top-actions .iconbtn{padding:9px}
+.layout{
+display:block;
+padding:12px 10px 80px;
+}
+.sidebar{display:none}
+.hero{padding:20px}
+.hero h1{font-size:24px}
+.quickgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+.quick{padding:12px 2px}
+.quick small{font-size:10px}
+.post{padding:13px}
+.mobilebottom{
+display:flex;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:64px;
+background:var(--surface);
+border-top:1px solid var(--line);
+z-index:30;
+justify-content:space-around;
+align-items:center;
+}
+.mobilebottom button{
+background:transparent;
+border:0;
+color:var(--muted);
+font-size:11px;
+font-weight:bold;
+display:flex;
+flex-direction:column;
+gap:3px;
+align-items:center;
+}
+.mobilebottom span{font-size:21px}
+}
+</style>
+</head>
 
-  <div id="owner-dashboard" hidden>
-    <h3>Welcome, Owner!</h3>
-    <p>You can manage your news website here.</p>
-    <button onclick="document.getElementById('postForm').style.display='block'">➕ Add News</button>
-    <button onclick="showOwnerPosts()">📰 Manage Posts</button>
-    <div id="owner-post-list"></div>
-    <button onclick="ownerLogout()" style="background:#e52b40">Logout</button>
+<body>
+
+<header class="topbar">
+ <div class="topinner">
+  <div class="logo">KHASS <span>NEWS</span></div>
+  <div class="search">
+   <input id="searchInput" placeholder="🔍 Search news..." oninput="renderPosts()">
   </div>
+  <div class="top-actions">
+   <button class="iconbtn" onclick="toggleTheme()" title="Theme">🌙</button>
+   <button class="iconbtn" onclick="openPage('profile')" title="Profile">👤</button>
+  </div>
+ </div>
+</header>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar panel">
+ <button class="navitem active" data-page="home" onclick="openPage('home')"><span>🏠</span> Home</button>
+ <button class="navitem" data-page="news" onclick="openPage('news')"><span>📰</span> News Feed</button>
+ <button class="navitem" data-page="video" onclick="openPage('video')"><span>🎬</span> Videos</button>
+ <button class="navitem" data-page="images" onclick="openPage('images')"><span>🖼️</span> Images</button>
+ <button class="navitem" data-page="audio" onclick="openPage('audio')"><span>🎧</span> Audio</button>
+ <button class="navitem" data-page="upload" onclick="openPage('upload')"><span>➕</span> Create Post</button>
+ <button class="navitem" data-page="dashboard" onclick="openPage('dashboard')"><span>📊</span> Dashboard</button>
+ <button class="navitem" data-page="profile" onclick="openPage('profile')"><span>👤</span> Profile</button>
+ <button class="navitem" data-page="settings" onclick="openPage('settings')"><span>⚙️</span> Settings</button>
+ <button class="navitem" data-page="admin" onclick="openPage('admin')"><span>👑</span> Admin</button>
+ <button class="navitem" data-page="help" onclick="openPage('help')"><span>☎️</span> Help Center</button>
+ <hr style="border:0;border-top:1px solid var(--line)">
+ <p class="muted" style="text-align:center">KHASS NEWS © 2026</p>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>Welcome to KHASS NEWS</h1>
+  <p>Your community. Your stories. Your voice.<br>Share news, videos, photos and information.</p>
+  <button class="secondary" onclick="openPage('upload')">＋ Create a Post</button>
+ </div>
+
+ <div class="quickgrid">
+  <button class="quick" onclick="openPage('news')"><span>📰</span><small>News</small></button>
+  <button class="quick" onclick="openPage('video')"><span>🎬</span><small>Video</small></button>
+  <button class="quick" onclick="openPage('images')"><span>📸</span><small>Photos</small></button>
+  <button class="quick" onclick="openPage('audio')"><span>🎧</span><small>Audio</small></button>
+ </div>
+
+ <div class="panel composer">
+  <div class="composer-top">
+   <div class="miniavatar" id="composerAvatar">G</div>
+   <textarea id="quickText" placeholder="What's happening today?"></textarea>
+  </div>
+  <div class="compose-actions">
+   <button class="secondary" onclick="openPage('upload')">📷 Photo / Video</button>
+   <button class="primary" onclick="quickPublish()">Publish</button>
+  </div>
+ </div>
+
+ <div class="sectionhead">
+  <h2>Latest News Feed</h2>
+  <span class="muted">At least 10 posts today</span>
+ </div>
+ <div id="homeFeed"></div>
 </section>
 
+<section id="news" class="page">
+ <div class="sectionhead"><h2>📰 News Feed</h2></div>
+ <div id="newsFeed"></div>
+</section>
+
+<section id="video" class="page">
+ <div class="sectionhead"><h2>🎬 Videos</h2></div>
+ <div id="videoFeed"></div>
+</section>
+
+<section id="images" class="page">
+ <div class="sectionhead"><h2>🖼️ Photos</h2></div>
+ <div id="imageFeed"></div>
+</section>
+
+<section id="audio" class="page">
+ <div class="sectionhead"><h2>🎧 Audio & Voice</h2></div>
+ <div id="audioFeed"></div>
+</section>
+
+<section id="upload" class="page">
+ <div class="sectionhead"><h2>➕ Create Post</h2></div>
+ <div class="panel formcard">
+  <label>Post Title</label>
+  <input id="title" placeholder="Write a news headline...">
+  <label>News / Description</label>
+  <textarea id="content" rows="5" placeholder="Write your story..."></textarea>
+  <label>Post Type</label>
+  <select id="type">
+   <option value="text">Text News</option>
+   <option value="image">Image</option>
+   <option value="video">Video</option>
+   <option value="audio">Audio / Voice</option>
+  </select>
+  <label>Choose Media File</label>
+  <input id="file" type="file" accept="image/*,video/*,audio/*">
+  <p class="muted">Maximum file size: 100 MB. Media is stored in this browser.</p>
+  <button class="primary full" onclick="publishPost()">🚀 Publish News</button>
+  <p class="muted" id="uploadMessage"></p>
+ </div>
+</section>
+
+<section id="dashboard" class="page">
+ <div class="sectionhead"><h2>📊 Dashboard</h2></div>
+ <div class="statgrid">
+  <div class="stat"><strong id="statPosts">0</strong><small>Total Posts</small></div>
+  <div class="stat"><strong id="statViews">0</strong><small>Total Views</small></div>
+  <div class="stat"><strong id="statLikes">0</strong><small>Total Likes</small></div>
+  <div class="stat"><strong id="statComments">0</strong><small>Comments</small></div>
+ </div>
+ <div class="panel formcard" style="margin-top:15px">
+  <h3>Welcome to your Dashboard</h3>
+  <p class="muted">See the activity recorded in this browser.</p>
+  <button class="primary" onclick="openPage('upload')">Create New Post</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="sectionhead"><h2>👤 My Profile</h2></div>
+ <div class="panel formcard">
+  <div class="avatar" id="profileAvatar">G</div>
+  <label>Your Name</label>
+  <input id="profileName" placeholder="Enter your name">
+  <label>Email (optional)</label>
+  <input id="profileEmail" type="email" placeholder="Enter email">
+  <button class="primary full" onclick="saveProfile()">Save Profile</button>
+  <p class="muted">This is a local demo profile, not a verified account.</p>
+  <button class="secondary full" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <div class="sectionhead"><h2>⚙️ Settings</h2></div>
+ <div class="panel formcard">
+  <div class="settingrow">
+   <strong>🌙 Dark / Light Theme</strong>
+   <select id="themeChoice" onchange="setTheme(this.value)">
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+   </select>
+  </div>
+  <div class="settingrow">
+   <strong>🌐 Language</strong>
+   <select id="langChoice" onchange="saveLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="ur">اردو</option>
+   </select>
+  </div>
+  <div class="settingrow">
+   <strong>🔔 Notifications</strong>
+   <input type="checkbox" id="notify" style="width:22px;height:22px">
+  </div>
+  <div class="settingrow">
+   <strong>👤 Account</strong>
+   <button class="secondary" onclick="openPage('profile')">Edit</button>
+  </div>
+  <div class="settingrow">
+   <strong>🔒 Privacy</strong>
+   <button class="secondary" onclick="alert('Local browser storage is used in this demo.')">Details</button>
+  </div>
+  <div class="settingrow">
+   <strong>🗑️ Delete My Posts</strong>
+   <button class="secondary" onclick="deleteAll()">Delete</button>
+  </div>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <div class="sectionhead"><h2>👑 Admin Area</h2></div>
+ <div class="panel formcard">
+  <h3>Admin Dashboard</h3>
+  <p class="muted">Demo interface only. Public admin access requires secure server-side authentication and permissions.</p>
+  <label>Demo access code</label>
+  <input id="adminCode" type="password" placeholder="Enter demo code">
+  <button class="primary full" onclick="adminDemo()">Open Demo Panel</button>
+  <p id="adminMessage" class="muted"></p>
+  <div id="adminPanel" class="hidden">
+   <hr style="border-color:var(--line)">
+   <h3>Website Activity</h3>
+   <p id="adminStats"></p>
+   <button class="secondary" onclick="renderAll()">Refresh Feed</button>
+  </div>
+ </div>
+</section>
+
+<section id="help" class="page">
+ <div class="sectionhead"><h2>☎️ Help Center</h2></div>
+ <div class="panel formcard">
+  <h3>KHASS NEWS Support</h3>
+  <p class="muted">Contact our WhatsApp help lines for assistance.</p>
+  <a class="whatsapp" href="https://wa.me/923471182561" target="_blank">🟢 WhatsApp 03471182561</a>
+  <a class="whatsapp" href="https://wa.me/923498025424" target="_blank">🟢 WhatsApp 03498025424</a>
+  <hr style="border-color:var(--line);margin:22px 0">
+  <h3>About KHASS NEWS</h3>
+  <p>KHASS NEWS is a community-based social news platform. Share stories, images, videos and audio.</p>
+ </div>
+</section>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="rightbar">
+ <div class="panel profile">
+  <div class="avatar" id="rightAvatar">G</div>
+  <strong id="rightName">Guest User</strong>
+  <p class="muted">KHASS NEWS Community</p>
+  <button class="primary full" onclick="openPage('profile')">My Profile</button>
+ </div>
+ <div class="panel trending" style="margin-top:14px">
+  <h3 style="margin-top:0">🔥 Trending</h3>
+  <div class="trend">Latest Community News<small>Discover recent stories</small></div>
+  <div class="trend">Video Updates<small>Watch shared videos</small></div>
+  <div class="trend">Photo Stories<small>Explore images</small></div>
+  <div class="trend">Community Voice<small>Listen to audio</small></div>
+ </div>
+ <div class="panel trending">
+  <h3 style="margin-top:0">📢 Help & Support</h3>
+  <p class="muted">Need help? Contact us.</p>
+  <button class="primary full" onclick="openPage('help')">Contact Support</button>
+ </div>
+</aside>
+
+</div>
+
+<footer>
+ <div class="logo">KHASS <span>NEWS</span></div>
+ <p>Your Community. Your Stories. Your Voice.</p>
+ <p>© 2026 KHASS NEWS</p>
+</footer>
+
+<!-- MOBILE NAV -->
+<div class="mobilebottom">
+ <button onclick="openPage('home')"><span>🏠</span>Home</button>
+ <button onclick="openPage('news')"><span>📰</span>Feed</button>
+ <button onclick="openPage('upload')"><span>➕</span>Post</button>
+ <button onclick="openPage('dashboard')"><span>📊</span>Stats</button>
+ <button onclick="openPage('settings')"><span>⚙️</span>Settings</button>
+</div>
+
 <script>
-/*
-  DEMO ONLY:
-  This is not secure authentication.
-  Replace it with Firebase Authentication
-  and server-side authorization before publishing.
-*/
+const DB="KHASS_SOCIAL_NEWS";
+let database=null;
+let posts=[];
+let mediaUrls=[];
 
-function ownerLogin(){
-  document.getElementById("owner-message").textContent =
-    "Secure Firebase login is not connected yet. Please set up Firebase Authentication.";
+function initDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB,1);
+  req.onupgradeneeded=()=>{
+   const d=req.result;
+   if(!d.objectStoreNames.contains("posts")){
+    d.createObjectStore("posts",{keyPath:"id"});
+   }
+  };
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
 }
 
-function ownerLogout(){
-  document.getElementById("owner-dashboard").hidden=true;
-  document.getElementById("owner-login").hidden=false;
+function readAll(){
+ return new Promise((resolve,reject)=>{
+  const tx=database.transaction("posts","readonly");
+  const req=tx.objectStore("posts").getAll();
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
 }
 
-function showOwnerPosts(){
-  const box=document.getElementById("owner-post-list");
-  box.innerHTML="";
-  if(!posts.length){
-    box.textContent="No posts yet.";
-    return;
+function saveRecord(post){
+ return new Promise((resolve,reject)=>{
+  const tx=database.transaction("posts","readwrite");
+  tx.objectStore("posts").put(post);
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+
+async function loadData(){
+ try{
+  database=await initDB();
+  posts=await readAll();
+  posts.sort((a,b)=>b.date-a.date);
+  renderAll();
+ }catch(e){
+  alert("Your browser could not open local storage.");
+  console.error(e);
+ }
+}
+
+function openPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".navitem").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+ if(id==="dashboard")updateStats();
+ if(id==="profile")loadProfile();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cleanUrls(){
+ mediaUrls.forEach(url=>URL.revokeObjectURL(url));
+ mediaUrls=[];
+}
+
+function createCard(p){
+ const card=document.createElement("article");
+ card.className="panel post";
+
+ const head=document.createElement("div");
+ head.className="posthead";
+
+ const av=document.createElement("div");
+ av.className="miniavatar";
+ av.textContent=(p.author||"G").charAt(0).toUpperCase();
+
+ const info=document.createElement("div");
+ info.className="postinfo";
+
+ const author=document.createElement("strong");
+ author.textContent=p.author||"Guest";
+
+ const date=document.createElement("small");
+ date.textContent=new Date(p.date).toLocaleString();
+
+ info.append(author,date);
+
+ const menu=document.createElement("button");
+ menu.className="postmenu";
+ menu.textContent="•••";
+
+ head.append(av,info,menu);
+ card.append(head);
+
+ const title=document.createElement("h3");
+ title.className="posttitle";
+ title.textContent=p.title||"Community Update";
+ card.append(title);
+
+ if(p.text){
+  const text=document.createElement("div");
+  text.className="posttext";
+  text.textContent=p.text;
+  card.append(text);
+ }
+
+ if(p.file){
+  const url=URL.createObjectURL(p.file);
+  mediaUrls.push(url);
+  let media;
+  if(p.type==="image"){
+   media=document.createElement("img");
+   media.alt=p.title;
+  }else if(p.type==="video"){
+   media=document.createElement("video");
+   media.controls=true;
+   media.playsInline=true;
+  }else if(p.type==="audio"){
+   media=document.createElement("audio");
+   media.controls=true;
   }
-  posts.forEach(p=>{
-    const item=document.createElement("p");
-    item.textContent=p.title+" | Views: "+p.views+" | Likes: "+p.likes;
-    box.appendChild(item);
+  if(media){
+   media.src=url;
+   if(p.type!=="audio")media.className="postmedia";
+   card.append(media);
+  }
+ }
+
+ const stats=document.createElement("div");
+ stats.className="poststats";
+ const likes=document.createElement("span");
+ likes.textContent="❤️ "+(p.likes||0)+" Likes";
+ const comments=document.createElement("span");
+ comments.textContent=(p.comments||[]).length+" Comments · 👁 "+(p.views||0)+" Views";
+ stats.append(likes,comments);
+ card.append(stats);
+
+ const actions=document.createElement("div");
+ actions.className="postactions";
+
+ const like=document.createElement("button");
+ like.className=p.liked?"liked":"";
+ like.textContent=p.liked?"❤️ Liked":"♡ Like";
+ like.onclick=async()=>{
+  p.liked=!p.liked;
+  p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));
+  await saveRecord(p);
+  await refresh();
+ };
+ const comment=document.createElement("button");
+ comment.textContent="💬 Comment";
+ comment.onclick=()=>{
+  const box=card.querySelector(".comments input");
+  if(box)box.focus();
+ };
+ const share=document.createElement("button");
+ share.textContent="↗ Share";
+ share.onclick=()=>{
+  const message=p.title+"\n"+p.text;
+  if(navigator.share){
+   navigator.share({title:p.title,text:message}).catch(()=>{});
+  }else if(navigator.clipboard){
+   navigator.clipboard.writeText(message).then(()=>alert("Copied!"));
+  }else{
+   alert(message);
+  }
+ };
+ actions.append(like,comment,share);
+ card.append(actions);
+
+ const comments=document.createElement("div");
+ comments.className="comments";
+
+ const input=document.createElement("input");
+ input.placeholder="Write a comment...";
+ const send=document.createElement("button");
+ send.className="secondary";
+ send.textContent="Send";
+ send.style.marginTop="7px";
+
+ send.onclick=async()=>{
+  const value=input.value.trim();
+  if(!value)return;
+  p.comments=p.comments||[];
+  p.comments.push({
+   name:localStorage.getItem("khassName")||"Guest",
+   text:value,
+   date:Date.now()
   });
+  await saveRecord(p);
+  await refresh();
+ };
+ comments.append(input,send);
+
+ (p.comments||[]).slice(-5).forEach(c=>{
+  const item=document.createElement("div");
+  item.className="comment";
+  const strong=document.createElement("strong");
+  strong.textContent=c.name+": ";
+  const content=document.createElement("span");
+  content.textContent=c.text;
+  item.append(strong,content);
+  comments.append(item);
+ });
+ card.append(comments);
+
+ return card;
 }
+
+function drawList(id,list){
+ const container=document.getElementById(id);
+ container.replaceChildren();
+ if(!list.length){
+  const empty=document.createElement("div");
+  empty.className="panel empty";
+  empty.textContent="No posts yet. Be the first to share something!";
+  container.append(empty);
+  return;
+ }
+ list.forEach(p=>container.append(createCard(p)));
+}
+
+function renderAll(){
+ cleanUrls();
+
+ const query=(document.getElementById("searchInput")?.value||"").toLowerCase();
+
+ const matching=posts.filter(p=>
+  (p.title+" "+p.text+" "+p.author).toLowerCase().includes(query)
+ );
+
+ drawList("homeFeed",matching.slice(0,10));
+ drawList("newsFeed",matching);
+ drawList("videoFeed",matching.filter(p=>p.type==="video"));
+ drawList("imageFeed",matching.filter(p=>p.type==="image"));
+ drawList("audioFeed",matching.filter(p=>p.type==="audio"));
+
+ updateStats();
+}
+
+async function refresh(){
+ posts=await readAll();
+ posts.sort((a,b)=>b.date-a.date);
+ renderAll();
+}
+
+async function publishPost(){
+ const title=document.getElementById("title").value.trim();
+ const text=document.getElementById("content").value.trim();
+ const type=document.getElementById("type").value;
+ const file=document.getElementById("file").files[0];
+
+ if(!title&&!text&&!file){
+  alert("Please write something or select a file.");
+  return;
+ }
+
+ if(file){
+  const category=file.type.split("/")[0];
+  if(category!==type){
+   alert("Your selected file does not match the post type.");
+   return;
+  }
+  if(file.size>100*1024*1024){
+   alert("File must be smaller than 100 MB.");
+   return;
+  }
+ }
+
+ const post={
+  id:Date.now()+"-"+Math.random().toString(16).slice(2),
+  title:title||"Community Update",
+  text,
+  type,
+  file:file||null,
+  author:localStorage.getItem("khassName")||"Guest",
+  date:Date.now(),
+  views:0,
+  likes:0,
+  liked:false,
+  comments:[]
+ };
+
+ try{
+  await saveRecord(post);
+  document.getElementById("title").value="";
+  document.getElementById("content").value="";
+  document.getElementById("file").value="";
+  document.getElementById("uploadMessage").textContent="Published successfully!";
+  await refresh();
+  openPage("news");
+ }catch(e){
+  alert("Could not save post. Your browser storage may be full.");
+ }
+}
+
+async function quickPublish(){
+ const value=document.getElementById("quickText").value.trim();
+ if(!value){
+  openPage("upload");
+  return;
+ }
+ const post={
+  id:Date.now()+"-"+Math.random().toString(16).slice(2),
+  title:"Community Update",
+  text:value,
+  type:"text",
+  file:null,
+  author:localStorage.getItem("khassName")||"Guest",
+  date:Date.now(),
+  views:0,
+  likes:0,
+  liked:false,
+  comments:[]
+ };
+ await saveRecord(post);
+ document.getElementById("quickText").value="";
+ await refresh();
+}
+
+function updateStats(){
+ document.getElementById("statPosts").textContent=posts.length;
+ document.getElementById("statViews").textContent=
+ posts.reduce((s,p)=>s+(p.views||0),0);
+ document.getElementById("statLikes").textContent=
+ posts.reduce((s,p)=>s+(p.likes||0),0);
+ document.getElementById("statComments").textContent=
+ posts.reduce((s,p)=>s+(p.comments||[]).length,0);
+}
+
+function saveProfile(){
+ const name=document.getElementById("profileName").value.trim();
+ const email=document.getElementById("profileEmail").value.trim();
+ if(!name){
+  alert("Please enter your name.");
+  return;
+ }
+ localStorage.setItem("khassName",name);
+ localStorage.setItem("khassEmail",email);
+ loadProfile();
+ alert("Local profile saved!");
+}
+
+function loadProfile(){
+ const name=localStorage.getItem("khassName")||"";
+ const email=localStorage.getItem("khassEmail")||"";
+ document.getElementById("profileName").value=name;
+ document.getElementById("profileEmail").value=email;
+ document.getElementById("profileAvatar").textContent=
+ (name||"G").charAt(0).toUpperCase();
+ document.getElementById("rightAvatar").textContent=
+ (name||"G").charAt(0).toUpperCase();
+ document.getElementById("composerAvatar").textContent=
+ (name||"G").charAt(0).toUpperCase();
+ document.getElementById("rightName").textContent=name||"Guest User";
+}
+
+function logout(){
+ localStorage.removeItem("khassName");
+ localStorage.removeItem("khassEmail");
+ loadProfile();
+ alert("Local profile logged out.");
+}
+
+function toggleTheme(){
+ const dark=!document.body.classList.contains("dark");
+ setTheme(dark?"dark":"light");
+}
+
+function setTheme(value){
+ document.body.classList.toggle("dark",value==="dark");
+ localStorage.setItem("khassTheme",value);
+ document.getElementById("themeChoice").value=value;
+}
+
+function saveLanguage(value){
+ localStorage.setItem("khassLanguage",value);
+ alert(value==="ur"?"اردو منتخب کی گئی۔ مکمل ترجمہ اگلے مرحلے میں شامل ہوگا۔":"Language preference saved.");
+}
+
+async function deleteAll(){
+ if(!confirm("Delete all posts saved in this browser?"))return;
+ const tx=database.transaction("posts","readwrite");
+ tx.objectStore("posts").clear();
+ tx.oncomplete=refresh;
+}
+
+function adminDemo(){
+ const code=document.getElementById("adminCode").value;
+ if(code==="KHASS-DEMO"){
+  document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("adminStats").textContent=
+   "Posts: "+posts.length+" | Views: "+
+   posts.reduce((s,p)=>s+(p.views||0),0);
+  document.getElementById("adminMessage").textContent="Demo panel opened.";
+ }else{
+  document.getElementById("adminMessage").textContent=
+   "Demo code incorrect. This is not secure admin authentication.";
+ }
+}
+
+const savedTheme=localStorage.getItem("khassTheme")||"light";
+setTheme(savedTheme);
+loadProfile();
+loadData();
 </script>
-<!-- END OWNER PANEL -->
+
+</body>
+</html>
